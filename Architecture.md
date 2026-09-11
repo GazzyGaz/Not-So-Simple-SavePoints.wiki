@@ -11,20 +11,21 @@ Default initialization runs before gameplay callbacks: state defaults are create
 A simplified map:
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "padding": 24, "nodeSpacing": 35, "rankSpacing": 45}}}%%
 flowchart TD
-  Input[D-pad input or menu selection] --> Loader[Checkpoint save and load]
-  Loader --> Storage[Local in-memory slots and ModFS]
-  Loader --> Arrival[Level and area arrival]
-  Arrival --> Apply[Player restoration]
-  Apply --> Camera[Camera and private timer]
-  Apply --> Objects[Held items and shell rides]
-  Apply --> Boss[Bowser arena safeguards]
-  Updates[Engine update hooks] --> Arrival
+  Input["Save or load input"] --> Loader["Checkpoint logic"]
+  Loader --> Storage["Slots and ModFS"]
+  Loader --> Arrival["Level arrival"]
+  Arrival --> Apply["Restore player"]
+  Apply --> Camera["Camera and timer"]
+  Apply --> Objects["Items and shells"]
+  Apply --> Boss["Arena safety"]
+  Updates["Engine updates"] --> Arrival
   Updates --> Camera
   Updates --> Objects
   Updates --> Boss
-  UI[HUD and side panels] --> Input
-  Travel[Player visit request and reply] --> Visit[Separate visit arrival path]
+  UI["HUD and menus"] --> Input
+  Travel["Player visit"] --> Visit["Visit arrival"]
 ```
 
 ## Source map
