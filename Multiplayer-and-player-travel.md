@@ -28,17 +28,18 @@ Sources: [timer logic](https://github.com/GazzyGaz/Simple-SavePoints/blob/087780
 ```mermaid
 sequenceDiagram
   participant V as Visitor
-  participant T as Target client
-  participant E as Visitor engine
-  V->>V: Select player, then close pause menu
-  V->>T: spVisit 3, target ID and request token
-  T->>T: Check readiness and capture movement
-  T-->>V: spVisit 4, ready flag and snapshot
-  V->>V: Validate reply and outstanding token
-  V->>E: Initialize destination if required
-  E-->>V: Destination ready
-  V->>V: Restore supported movement and local camera
-  V->>V: End brief player-collision grace
+  participant T as Target
+  participant E as Local engine
+  V->>V: Select and close menu
+  V->>T: Request snapshot
+  T->>T: Check and capture
+  T-->>V: Reply with snapshot
+  V->>V: Validate reply
+  V->>E: Prepare destination
+  E-->>V: Ready
+  V->>V: Restore movement
+  V->>V: Settle camera
+  V->>V: End collision grace
 ```
 
 The snapshot is captured **when the request reaches the target**, not at an identical wall-clock instant on both machines. It stays fixed during travel; the visitor does not chase the target's subsequent movement.
