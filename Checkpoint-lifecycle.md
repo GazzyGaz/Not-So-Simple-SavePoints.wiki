@@ -26,19 +26,20 @@ Sources: [schema](https://github.com/GazzyGaz/Simple-SavePoints/blob/087780b3ba5
 ## Loading
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "padding": 24, "nodeSpacing": 35, "rankSpacing": 45}}}%%
 flowchart TD
-  Request[Choose a save slot] --> Empty{Slot populated?}
-  Empty -->|No| Message[Report empty slot]
-  Empty -->|Yes| Same{Destination already active?}
-  Same -->|Yes| Boss{Required boss data ready?}
-  Same -->|No| Warp[Request level or area change]
-  Warp --> Ready[beforeMario checks destination readiness]
+  Request["Select slot"] --> Empty{"Save exists?"}
+  Empty -->|No| Message["Show empty slot"]
+  Empty -->|Yes| Same{"Area active?"}
+  Same -->|Yes| Boss{"Boss ready?"}
+  Same -->|No| Warp["Request arrival"]
+  Warp --> Ready["Check destination"]
   Ready --> Boss
-  Boss -->|No| Wait[Stage and wait with timeout]
+  Boss -->|No| Wait["Stage and wait"]
   Wait --> Ready
-  Boss -->|Yes| Apply[apply restores local checkpoint]
-  Apply --> Settle[Bounded camera and interaction settling]
-  Settle --> Play[Normal gameplay]
+  Boss -->|Yes| Apply["Apply checkpoint"]
+  Apply --> Settle["Brief settling"]
+  Settle --> Play["Resume play"]
 ```
 
 load selects the in-memory slot and supersedes an unconsumed level-menu choice. If the destination is active, it calls apply or waits for required boss data. Otherwise requestWarp starts arrival. The explicit states are **LOAD_NONE**, **LOAD_LEVEL** and **LOAD_BOWSER**.
