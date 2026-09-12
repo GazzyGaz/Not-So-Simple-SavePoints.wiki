@@ -1,8 +1,8 @@
 ![Not So Simple SavePoints](https://github.com/GazzyGaz/Not-So-Simple-SavePoints/blob/main/Not-So-Simple-SavePoints.jpg)
 
-# Simple SavePoints documentation
+# Not So Simple SavePoints documentation
 
-Simple SavePoints gives each player four persistent places to return to in SM64 Co-op Deluxe. A checkpoint can restore position, camera, inventory and supported movement or object interactions. It is **not an emulator savestate**: loading a checkpoint must coexist with a live multiplayer game.
+Not So Simple SavePoints gives each player four persistent places to return to in SM64 Co-op Deluxe. A checkpoint can restore position, camera, inventory and supported movement or object interactions. It is **not an emulator savestate**: loading a checkpoint must coexist with a live multiplayer game.
 
 This wiki is a source-linked guide to **v1.57**, written for players and developers who are new to the mod. Architecture explanations and diagrams describe the implementation, not a guarantee that every gameplay scenario has been tested.
 
