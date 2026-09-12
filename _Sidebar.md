@@ -1,4 +1,4 @@
-## Simple SavePoints v1.57
+## NSS SavePoints v1.57
 
 * [[Home]]
 * [[Player guide]]
