@@ -8,6 +8,7 @@
 * [[Objects and Bowser arenas]]
 * [[UI and camera]]
 * [[Testing and contributing]]
+* [[Wall of Shame]]
 
 ---
 
