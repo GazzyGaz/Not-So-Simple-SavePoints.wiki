@@ -1,4 +1,4 @@
-![Simple SavePoints](https://raw.githubusercontent.com/GazzyGaz/Simple-SavePoints/v1.57/simple-savepoints-logo.png)
+![Not So Simple SavePoints](https://raw.githubusercontent.com/GazzyGaz/Simple-SavePoints/v1.57/Not-So-Simple-SavePoints.jpg)
 
 # Simple SavePoints documentation
 
